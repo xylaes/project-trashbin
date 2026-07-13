@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project: Trashbin | Collaborative Open-Source Blank Canvas</title>
+  <meta name="description" content="A collaborative digital canvas where open-source contributors can dump their digital trash and watch it fall into a 2D physics-based trashcan.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Matter.js Physics Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="logo-emoji">🗑️</span>
+        <h1 id="app-title" class="neon-glow">Project: Trashbin</h1>
+      </div>
+      <p class="header-subtitle">The ultimate open-source blank canvas. Fork the repo, dump your digital trash, and watch it fall into the bin.</p>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="app-content">
+      <!-- Left: Physics Canvas container -->
+      <section class="canvas-section">
+        <div class="canvas-header">
+          <div class="status-indicator">
+            <span class="pulse-dot"></span>
+            <span class="status-text">Simulating Gravity...</span>
+          </div>
+          <div class="canvas-actions">
+            <button id="btn-shake" class="btn btn-secondary" title="Shake the bin to scramble items">🌀 Shake Bin</button>
+            <button id="btn-clear-selection" class="btn btn-secondary hidden" title="Clear selection">Clear Inspector</button>
+          </div>
+        </div>
+        <div id="canvas-container" class="canvas-wrapper">
+          <!-- Matter.js will mount its canvas here -->
+          <div class="bin-overlay-label">DIGITAL RECYCLING BIN</div>
+        </div>
+      </section>
+
+      <!-- Right: Control Panel / Inspector -->
+      <aside class="control-panel">
+        <!-- Stats Widget -->
+        <section class="card stats-card" aria-labelledby="stats-heading">
+          <h2 id="stats-heading" class="card-title text-gradient">Bin Statistics</h2>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-count">0</span>
+              <span class="stat-label">Total Trash Items</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-contributors">0</span>
+              <span class="stat-label">Contributors</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inspector Panel -->
+        <section class="card inspector-card" aria-labelledby="inspector-heading" id="inspector-section">
+          <h2 id="inspector-heading" class="card-title text-gradient">Trash Inspector</h2>
+          <div id="inspector-placeholder" class="inspector-placeholder">
+            <div class="placeholder-icon">🔍</div>
+            <p>Click and drag items in the trashbin, or select one to inspect its contents.</p>
+          </div>
+          
+          <div id="inspector-content" class="inspector-content hidden">
+            <div class="contributor-profile">
+              <img id="inspector-avatar" class="avatar" src="" alt="Contributor Avatar">
+              <div class="profile-info">
+                <h3 id="inspector-username" class="username">username</h3>
+                <a id="inspector-github-link" class="github-link" href="#" target="_blank" rel="noopener noreferrer">View GitHub Profile ↗</a>
+              </div>
+            </div>
+            
+            <div class="trash-body">
+              <div class="meta-row">
+                <span class="meta-badge" id="inspector-type">text</span>
+                <span class="meta-color-indicator" id="inspector-color-dot"></span>
+                <span class="meta-label" id="inspector-shape">shape</span>
+              </div>
+              
+              <div class="content-preview-container">
+                <pre class="content-preview"><code id="inspector-text">Code/Text content here...</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Start Guide -->
+        <section class="card guide-card" aria-labelledby="guide-heading">
+          <h2 id="guide-heading" class="card-title text-gradient">Dump Your Own Trash</h2>
+          <ol class="step-list">
+            <li>
+              <div class="step-num">1</div>
+              <div class="step-desc">
+                <strong>Fork the Repository</strong>
+                <a href="https://github.com/danny/project-trashbin" target="_blank" rel="noopener noreferrer" class="link-inline">Fork project-trashbin ↗</a>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <div class="step-desc">
+                <strong>Create Your JSON</strong>
+                <p>Create <code>trash/your-username.json</code> matching the schema.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <div class="step-desc">
+                <strong>Submit a PR</strong>
+                <p>Push your branch and open a PR. Once merged, it falls into the bin!</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>© 2026 Project: Trashbin. Made for learning Open Source. Open source under MIT License.</p>
+    </footer>
+  </div>
+
+  <!-- Main JavaScript App -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
