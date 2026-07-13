@@ -4,7 +4,7 @@ const Ajv = require('ajv');
 
 const TRASH_DIR = path.join(__dirname, 'trash');
 const SCHEMA_PATH = path.join(TRASH_DIR, 'schema.json');
-const OUTPUT_PATH = path.join(__dirname, 'src', 'trash-data.json');
+const OUTPUT_PATH = path.join(__dirname, 'src', 'public', 'trash-data.json');
 
 console.log('🗑️  Compiling digital trash database...');
 

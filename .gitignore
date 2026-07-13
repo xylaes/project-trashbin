@@ -1,5 +1,5 @@
 node_modules/
-src/trash-data.json
+src/public/trash-data.json
 .DS_Store
 .env
 npm-debug.log*
