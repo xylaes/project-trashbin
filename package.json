@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node compile.js",
     "dev": "vite src --port 3000 --host",
-    "build": "node compile.js && vite build src --outDir ../dist --emptyOutDir",
+    "build": "node compile.js && vite build src --base=./ --outDir ../dist --emptyOutDir",
     "compile": "node compile.js"
   },
   "keywords": [
